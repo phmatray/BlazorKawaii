@@ -2,5 +2,16 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "local>phmatray/.github:renovate-ci"
+  ],
+  "packageRules": [
+    {
+      "description": "The library targets net10.0;net11.0 (ADR 0001) with one PackageVersion per target framework: the net10.0 entries must stay on 10.x, an 11.x package cannot restore for net10.0",
+      "matchPackageNames": [
+        "Microsoft.AspNetCore.**",
+        "Microsoft.Extensions.**"
+      ],
+      "matchCurrentVersion": "/^10\\./",
+      "allowedVersions": "/^10\\./"
+    }
   ]
 }
