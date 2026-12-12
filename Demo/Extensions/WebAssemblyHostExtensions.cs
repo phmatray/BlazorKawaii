@@ -47,7 +47,14 @@ public static class WebAssemblyHostExtensions
         // If found in URL, also save to localStorage for consistency
         if (!string.IsNullOrEmpty(urlCulture))
         {
-            await jsInterop.InvokeVoidAsync("localStorage.setItem", "culture", validatedCulture);
+            try
+            {
+                await jsInterop.InvokeVoidAsync("localStorage.setItem", "culture", validatedCulture);
+            }
+            catch (JSException)
+            {
+                // Storage can be refused (private browsing, quota); the URL still carries the culture.
+            }
         }
 
         // Apply the culture

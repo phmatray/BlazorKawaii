@@ -4,3 +4,8 @@ obj/
 riderModule.iml
 /_ReSharper.Caches/
 test-publish/
+# Isotope pack output (build.cs)
+artifacts/
+
+# act (local-ci) secrets, never committed
+.secrets

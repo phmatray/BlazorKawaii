@@ -29,7 +29,14 @@
     private async Task ChangeCulture(string culture)
     {
         // Save to localStorage for persistence
-        await JSRuntime.InvokeVoidAsync("localStorage.setItem", "culture", culture);
+        try
+        {
+            await JSRuntime.InvokeVoidAsync("localStorage.setItem", "culture", culture);
+        }
+        catch (JSException)
+        {
+            // Storage can be refused (private browsing, quota); the URL below still carries the culture.
+        }
 
         // Navigate with the new culture in the URL
         var uri = new Uri(Navigation.Uri);

@@ -10,6 +10,9 @@ BlazorKawaii is a Blazor WebAssembly component library that provides cute, custo
 
 ### Development
 ```bash
+# The build CI runs (Isotope, needs the .NET 11 SDK): restore, compile, test, pack
+dotnet run build.cs -- test pack
+
 # Restore dependencies
 dotnet restore
 
@@ -97,7 +100,7 @@ The demo app supports multiple languages (EN, FR, ES, NL) with:
 
 ### CI/CD Pipeline
 
-- `ci-cd.yml` builds on Ubuntu, Windows and macOS and runs CodeQL, on pushes to `dev` and on PRs.
+- `ci-cd.yml` runs `dotnet run build.cs -- test pack` on Ubuntu, Windows and macOS and runs CodeQL, on pushes to `dev` and on PRs.
 - `release-please.yml` runs on `dev` (the default branch; `main` is no longer used for releases). It reads the
   Conventional Commits, keeps a release PR up to date (CHANGELOG.md, `.release-please-manifest.json`, `<Version>`
   in `BlazorKawaii.csproj`), and when that PR is merged it tags `vX.Y.Z`, creates the GitHub Release, publishes

@@ -27,7 +27,7 @@ Cute, customizable SVG mascots for Blazor — drop a smiling cloud into your off
 Based on the wonderful [React Kawaii](https://react-kawaii.vercel.app/) library by [Miuki Miu](https://github.com/miukimiu), BlazorKawaii brings these adorable, expressive components to the .NET ecosystem — and adds a few mascots of its own.
 
 [![NuGet](https://img.shields.io/nuget/v/BlazorKawaii.svg?style=for-the-badge)](https://www.nuget.org/packages/BlazorKawaii/)
-![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?style=for-the-badge&logo=.net)
+![.NET](https://img.shields.io/badge/.NET-10.0%20%7C%2011.0-512BD4?style=for-the-badge&logo=.net)
 ![License](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)
 [![Live demo](https://img.shields.io/badge/demo-live-ff69b4?style=for-the-badge)](https://phmatray.github.io/BlazorKawaii/)
 
