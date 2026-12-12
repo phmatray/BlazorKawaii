@@ -6,3 +6,6 @@ riderModule.iml
 test-publish/
 # Isotope pack output (build.cs)
 artifacts/
+
+# act (local-ci) secrets, never committed
+.secrets
