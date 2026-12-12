@@ -34,7 +34,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  DOTNET_VERSION: '10.0.x'
+  DOTNET_VERSION: '11.0.x'
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
 
@@ -75,13 +75,10 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
 
-      # A Razor class library cannot be packed from a clean checkout in one step: pack looks for the
-      # static web assets manifest that only a build writes (obj/Release/…/staticwebassets.build.json).
-      - name: Build
-        run: dotnet build BlazorKawaii/BlazorKawaii.csproj --configuration Release
-
-      - name: Pack
-        run: dotnet pack BlazorKawaii/BlazorKawaii.csproj --configuration Release --no-build --output ./artifacts
+      # build.cs (Isotope, ADR 0039) compiles before it packs: a Razor class library cannot be packed
+      # from a clean checkout in one step, pack reads the static web assets manifest a build writes.
+      - name: Build and pack
+        run: dotnet run build.cs -- pack
 
       - name: Validate package
         run: |

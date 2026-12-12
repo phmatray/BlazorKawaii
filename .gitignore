@@ -4,3 +4,5 @@ obj/
 riderModule.iml
 /_ReSharper.Caches/
 test-publish/
+# Isotope pack output (build.cs)
+artifacts/
