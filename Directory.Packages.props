@@ -25,6 +25,6 @@
     <PackageVersion Include="Microsoft.Extensions.Localization" Version="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
     
     <!-- SourceLink for deterministic builds -->
-    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="10.0.404" />
+    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="11.0.101" />
   </ItemGroup>
 </Project>
