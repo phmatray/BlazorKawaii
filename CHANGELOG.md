@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.3.0](https://github.com/phmatray/BlazorKawaii/compare/v2.2.0...v2.3.0) (2026-12-12)
+
+
+### Features
+
+* align with portfolio ADRs 0001, 0005, 0020, 0030, 0038, 0039, 0040 ([#190](https://github.com/phmatray/BlazorKawaii/issues/190)) ([db98512](https://github.com/phmatray/BlazorKawaii/commit/db98512153c70c0cce0ea8b0e00a7c55f3af6c8b))
+
 ## [2.2.0](https://github.com/phmatray/BlazorKawaii/compare/v2.1.0...v2.2.0) (2026-10-08)
 
 
